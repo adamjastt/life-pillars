@@ -637,7 +637,7 @@ img.fimg{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-w
 .sesi .mbi-cap{z-index:2}.sesi .mbi-cap.top{top:calc(14px + env(safe-area-inset-top))!important}.sesi .mbi-cap.top::before{display:none}
 </style></head><body><div id="root"></div><div id="toast"></div><div id="tour"></div><div id="morph" class="morph" aria-hidden="true"></div><div id="achpop" aria-live="polite"></div><script>
 {
-const VERSION='7.87';
+const VERSION='7.88';
 /* Supabase project (the publishable key is safe in the browser; row-level security protects the data) */
 const SB_URL='https://wsouuzdkzkktafjhgnxw.supabase.co',SB_KEY='sb_publishable_Z_KKIpJHUTlK0h7zk3BkUA_EbHvZ88z';
 const root=document.getElementById('root');
@@ -1129,7 +1129,7 @@ function tickScene(){const sv=document.querySelector('.scene');if(!sv)return;con
 setInterval(()=>{if(document.visibilityState!=='visible')return;if(document.querySelector('.scene'))tickScene();tickCot()},30000);
 // ---------- scenery themes ----------
 let themeForce=null,owned=null,ownedAt=0,shopArm='';
-const SHOP=[{id:'scene_xmas',kind:'Scenery',name:'Christmas at The Bank',price:150,theme:'xmas',desc:'Snow on the hills, a frozen lake with an ice hole for your float, a snowman, a robin on the mailbox, Christmas trees and fairy lights on Grandma\u2019s cottage.'}];
+const SHOP=[{id:'scene_xmas',kind:'Scenery',name:'Christmas at The Bank',price:100,theme:'xmas',desc:'Snow on the hills, a frozen lake with an ice hole for your float, a snowman, a robin on the mailbox, Christmas trees and fairy lights on Grandma\u2019s cottage.'}];
 function ownedCache(){if(owned!==null||!user)return;try{owned=JSON.parse(localStorage.getItem('powned_'+user.id)||'null')}catch(e){}}
 async function loadOwned(force){if(!sb||!user)return;ownedCache();if(!force&&Date.now()-ownedAt<30000)return;ownedAt=Date.now();try{const r=await sb.from('owned_items').select('item').eq('user_id',user.id);if(r.error)return;const n=(r.data||[]).map(x=>x.item),ch=JSON.stringify(n)!==JSON.stringify(owned);owned=n;try{localStorage.setItem('powned_'+user.id,JSON.stringify(n))}catch(e){}if(ch)rr()}catch(e){}}
 function owns(id){ownedCache();return!!(owned&&owned.includes(id))}
@@ -2210,7 +2210,7 @@ const NEWS=[
  {id:'2026-12-01-shop',date:'2026-12-01',title:'The Tackle Shop is open',by:'Adam',body:[
   ['p',"You've been saving your Scales, and now there's something to spend them on. The Tackle Shop is open, and the first thing on the shelf is just in time for December."],
   ['p',"Christmas at The Bank turns your scenery into a winter scene: snow on the hills, a frozen lake with your float bobbing in an ice hole, a snowman, a robin on the mailbox, Christmas trees and fairy lights on Grandma's cottage. It still follows the sun and the moon through the day."],
-  ['p',"It's 150 Scales. Tap your Scales at the top of The Bank to find the shop. Once it's yours you can switch it on and off whenever you like."],
+  ['p',"It's 100 Scales. Tap your Scales at the top of The Bank to find the shop. Once it's yours you can switch it on and off whenever you like."],
   ['p','More bits and bobs are on the way. Tight lines.']]},
  {id:'2026-11-26-backpay',date:'2026-11-26',title:'A thank-you for every species',by:'Adam',body:[
   ['p',"Scales only started paying out today, but plenty of you have been ticking off species for weeks. That deserves something."],
