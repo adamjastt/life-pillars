@@ -16,7 +16,8 @@ grant all on public.owned_items to service_role;
 create or replace function public.shop_item(item text) returns table(price integer, label text) language sql immutable as $$
   select v.price, v.label from (values
     ('scene_xmas', 100, 'Christmas at The Bank'),
-    ('scene_autumn', 80, 'Autumn Mist')
+    ('scene_autumn', 80, 'Autumn Mist'),
+    ('scene_spring', 80, 'Spring Bloom')
   ) v(id, price, label) where v.id = item
 $$;
 
