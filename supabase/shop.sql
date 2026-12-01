@@ -1,0 +1,40 @@
+-- Life Pillars: the Tackle Shop. Prices live here on the server, so nobody can buy things cheaper from the app.
+-- Safe to run more than once.
+create table if not exists public.owned_items(
+  user_id uuid not null references auth.users(id) on delete cascade,
+  item text not null,
+  bought_at timestamptz not null default now(),
+  primary key (user_id, item)
+);
+alter table public.owned_items enable row level security;
+drop policy if exists owned_read on public.owned_items;
+create policy owned_read on public.owned_items for select to authenticated using (user_id = auth.uid());
+grant select on public.owned_items to authenticated;
+grant all on public.owned_items to service_role;
+
+-- what's for sale and what it costs
+create or replace function public.shop_item(item text) returns table(price integer, label text) language sql immutable as $$
+  select v.price, v.label from (values
+    ('scene_xmas', 150, 'Christmas at The Bank')
+  ) v(id, price, label) where v.id = item
+$$;
+
+-- buy something with your own Scales: checks the price, your balance and that you don't already own it
+create or replace function public.buy_item(item text) returns json language plpgsql security definer set search_path = public as $$
+declare u uuid := auth.uid(); p integer; l text; bal integer;
+begin
+  if u is null then raise exception 'not signed in'; end if;
+  select s.price, s.label into p, l from public.shop_item(item) s;
+  if p is null then raise exception 'no such item'; end if;
+  if exists (select 1 from public.owned_items where user_id = u and owned_items.item = buy_item.item) then
+    return json_build_object('owned', true, 'balance', coalesce((select balance from public.wallets where user_id = u), 0));
+  end if;
+  select balance into bal from public.wallets where user_id = u for update;
+  if coalesce(bal, 0) < p then raise exception 'not enough scales'; end if;
+  update public.wallets set balance = balance - p, updated_at = now() where user_id = u returning balance into bal;
+  insert into public.owned_items(user_id, item) values (u, item);
+  insert into public.scale_log(user_id, amount, reason, ref, label) values (u, -p, 'shop', item, 'Tackle Shop: ' || l);
+  return json_build_object('owned', true, 'balance', bal);
+end $$;
+revoke all on function public.buy_item(text) from public;
+grant execute on function public.buy_item(text) to authenticated;
