@@ -19,7 +19,8 @@ create or replace function public.shop_item(item text) returns table(price integ
     ('scene_autumn', 80, 'Autumn Mist'),
     ('scene_spring', 80, 'Spring Bloom'),
     ('scene_summer', 80, 'Summer Evening'),
-    ('scene_storm', 120, 'Stormy Night')
+    ('scene_storm', 120, 'Stormy Night'),
+    ('scene_aurora', 150, 'Northern Lights')
   ) v(id, price, label) where v.id = item
 $$;
 
