@@ -17,7 +17,8 @@ create or replace function public.shop_item(item text) returns table(price integ
   select v.price, v.label from (values
     ('scene_xmas', 100, 'Christmas at The Bank'),
     ('scene_autumn', 80, 'Autumn Mist'),
-    ('scene_spring', 80, 'Spring Bloom')
+    ('scene_spring', 80, 'Spring Bloom'),
+    ('scene_summer', 80, 'Summer Evening')
   ) v(id, price, label) where v.id = item
 $$;
 
