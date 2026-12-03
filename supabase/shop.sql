@@ -14,15 +14,22 @@ grant all on public.owned_items to service_role;
 
 -- what's for sale and what it costs
 create or replace function public.shop_item(item text) returns table(price integer, label text) language sql stable as $$
-  -- December offer: Christmas at The Bank is 20 Scales all December (UK time), back to normal on 1 January
-  select case when v.id = 'scene_xmas' and extract(month from now() at time zone 'Europe/London') = 12 then 20 else v.price end, v.label from (values
+  -- December offers (UK time, back to normal on 1 January): Christmas at The Bank 20 Scales, Christmas bauble float 10 Scales
+  select case when extract(month from now() at time zone 'Europe/London') = 12 and v.id = 'scene_xmas' then 20
+              when extract(month from now() at time zone 'Europe/London') = 12 and v.id = 'bob_bauble' then 10 else v.price end, v.label from (values
     ('scene_xmas', 100, 'Christmas at The Bank'),
     ('scene_autumn', 80, 'Autumn Mist'),
     ('scene_spring', 80, 'Spring Bloom'),
     ('scene_summer', 80, 'Summer Evening'),
     ('scene_storm', 120, 'Stormy Night'),
     ('scene_aurora', 150, 'Northern Lights'),
-    ('scene_loch', 120, 'Misty Highland Loch')
+    ('scene_loch', 120, 'Misty Highland Loch'),
+    ('bob_bung', 10, 'Pike bung'),
+    ('bob_quill', 10, 'Peacock quill'),
+    ('bob_bauble', 40, 'Christmas bauble'),
+    ('bob_glow', 40, 'Night glow'),
+    ('bob_duck', 100, 'Rubber duck'),
+    ('bob_gold', 1000, 'Golden float')
   ) v(id, price, label) where v.id = item
 $$;
 
