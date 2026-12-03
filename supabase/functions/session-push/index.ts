@@ -73,6 +73,15 @@ Deno.serve(async (req) => {
         if (club.owner !== user.id || row(body.user)?.status !== "joined") return json({ error: "not allowed" }, 403);
         return json({ ok: true, sent: await send([body.user], cottage(`You're in ${club.name}!`, `${name} let you in. Grandma's put the kettle on.`, `cacc-${club.id}`)) });
       }
+      if (body.kind === "note") {
+        const { data: n } = await db.from("clan_notes").select("id,clan_id,user_id,body,pushed_at").eq("id", body.note_id).maybeSingle();
+        if (!n || n.clan_id !== club.id || n.user_id !== user.id) return json({ error: "not your note" }, 403);
+        if (n.pushed_at) return json({ ok: true, sent: 0, repeat: true });
+        await db.from("clan_notes").update({ pushed_at: new Date().toISOString() }).eq("id", n.id);
+        const to = (rows || []).filter((r) => r.status === "joined" && r.user_id !== user.id).map((r) => r.user_id);
+        const txt = n.body.length > 110 ? n.body.slice(0, 107) + "…" : n.body;
+        return json({ ok: true, sent: await send(to, cottage(`${name} pinned a note`, txt, `cnote-${n.id}`)) });
+      }
       return json({ error: "nothing to send" }, 400);
     }
 
