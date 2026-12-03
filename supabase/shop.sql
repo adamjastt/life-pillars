@@ -29,7 +29,12 @@ create or replace function public.shop_item(item text) returns table(price integ
     ('bob_bauble', 40, 'Christmas bauble'),
     ('bob_glow', 40, 'Night glow'),
     ('bob_duck', 100, 'Rubber duck'),
-    ('bob_gold', 1000, 'Golden float')
+    ('bob_gold', 1000, 'Golden float'),
+    ('frame_rope', 15, 'Rope frame'),
+    ('frame_reeds', 25, 'Reed bed'),
+    ('frame_frost', 40, 'Hard frost'),
+    ('frame_koi', 50, 'Koi circle'),
+    ('frame_gold', 500, 'Gilded frame')
   ) v(id, price, label) where v.id = item
 $$;
 
@@ -52,3 +57,15 @@ begin
 end $$;
 revoke all on function public.buy_item(text) from public;
 grant execute on function public.buy_item(text) to authenticated;
+
+-- what other people see: your profile frame and float. Only things you've actually bought stick.
+alter table public.profiles add column if not exists frame text;
+alter table public.profiles add column if not exists bob text;
+create or replace function public.profile_cosmetics_check() returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  if new.frame is not null and not exists (select 1 from public.owned_items o where o.user_id = new.user_id and o.item = new.frame) then new.frame := null; end if;
+  if new.bob is not null and not exists (select 1 from public.owned_items o where o.user_id = new.user_id and o.item = new.bob) then new.bob := null; end if;
+  return new;
+end $$;
+drop trigger if exists profile_cosmetics on public.profiles;
+create trigger profile_cosmetics before insert or update on public.profiles for each row execute function public.profile_cosmetics_check();
