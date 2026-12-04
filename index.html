@@ -655,7 +655,7 @@ img.fimg{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-w
 .sesi .mbi-cap{z-index:2}.sesi .mbi-cap.top{top:calc(14px + env(safe-area-inset-top))!important}.sesi .mbi-cap.top::before{display:none}
 </style></head><body><div id="root"></div><div id="toast"></div><div id="tour"></div><div id="morph" class="morph" aria-hidden="true"></div><div id="achpop" aria-live="polite"></div><script>
 {
-const VERSION='8.14';
+const VERSION='8.15';
 /* Supabase project (the publishable key is safe in the browser; row-level security protects the data) */
 const SB_URL='https://wsouuzdkzkktafjhgnxw.supabase.co',SB_KEY='sb_publishable_Z_KKIpJHUTlK0h7zk3BkUA_EbHvZ88z';
 const root=document.getElementById('root');
@@ -2305,7 +2305,8 @@ const DECOR={
  trim:[{id:'trim_oak',name:'Dark oak',price:0,beam:'#4f3220',dk:'#3c2516',lt:'#5a3a24',post:'#5a3820',sk:'#6a4128'},{id:'trim_white',name:'Painted white',price:0,beam:'#eee6d6',dk:'#cfc5b2',lt:'#e2d9c6',post:'#e6ddcb',sk:'#f2ebdd'},
   {id:'trim_sage',name:'Sage green',price:30,beam:'#7f9a7e',dk:'#647c63',lt:'#8aa688',post:'#768f74',sk:'#86a084'},{id:'trim_navy',name:'Navy',price:50,beam:'#2c3a56',dk:'#1f2a40',lt:'#344464',post:'#2a3752',sk:'#33415e'},
   {id:'trim_gilt',name:'Gilded',price:90,beam:'#3c2516',dk:'#2a1a0e',lt:'#4a3020',post:'#3c2516',sk:'#4a3020',gold:1}]};
-let decor={decor:{},owned:[],decorators:[],can:false,at:0,err:''},decorPrev={},decorSlot='wall',decorBusy=false,decorWho=false,decorRowX=0;
+let decor={decor:{},owned:[],decorators:[],can:false,at:0,err:''},decorPrev={},decorSlot='wall',decorBusy=false,decorWho=false,decorRowX=0,decorTabX=0;
+document.addEventListener('scroll',e=>{const t=e.target;if(!t||!t.classList)return;if(t.classList.contains('dctabs'))decorTabX=t.scrollLeft;else if(t.classList.contains('dcgrid'))decorRowX=t.scrollLeft},true);
 const decorOpt=(slot,id)=>(DECOR[slot]||[]).find(o=>o.id===id);
 function dc(slot){const id=decorPrev[slot]||(decor.decor||{})[slot];return decorOpt(slot,id)||DECOR[slot][0]}
 const dcSet=slot=>!!(decorPrev[slot]||(decor.decor||{})[slot]);
@@ -2396,7 +2397,7 @@ function decorHtml(){
  return decorWho&&head?`${who}<button class="linkbtn dcwhob" data-dcwho>Back to decorating</button>`:`<section class="card dccard">${chips}${grid}${act}</section>${who}`}
 // while decorating, slide the room up and across so the part you're changing sits above the sheet
 const DC_FOCUS={wall:[830,.3],floor:[820,.95],rug:[660,.95],curtains:[1150,.3],chair:[850,.85],lamp:[1010,.8],trim:[820,.25]};
-function decorFocus(scroll){const on=cotSheet==='decor'&&!decorWho,b=document.body;b.classList.toggle('dcup',on);if(!on)return;{const g=document.querySelector('.dcgrid');if(g&&decorRowX)g.scrollLeft=decorRowX}
+function decorFocus(scroll){const on=cotSheet==='decor'&&!decorWho,b=document.body;b.classList.toggle('dcup',on);if(!on)return;{const g=document.querySelector('.dcgrid');if(g&&decorRowX)g.scrollLeft=decorRowX;const tb=document.querySelector('.dctabs');if(tb){tb.scrollLeft=decorTabX;const a=tb.querySelector('.dctab.on');if(a){const R=tb.getBoundingClientRect(),A=a.getBoundingClientRect();if(A.left<R.left)tb.scrollLeft-=R.left-A.left+8;else if(A.right>R.right)tb.scrollLeft+=A.right-R.right+8;decorTabX=tb.scrollLeft}}}
  const sh=document.querySelector('.dcsheet'),p=document.querySelector('.cotpan'),svg=p&&p.querySelector('svg');if(!sh||!p||!svg)return;
  const[fx,k]=DC_FOCUS[decorSlot]||[820,.5],room=p.clientHeight,top=room-sh.offsetHeight,y=Math.max(0,Math.min(sh.offsetHeight*k,room*.5));b.style.setProperty('--dcshift',y.toFixed(0)+'px');
  if(scroll){const w=svg.getBoundingClientRect().width,x=fx/1640*w-p.clientWidth/2;p.scrollTo({left:Math.max(0,x),behavior:'smooth'})}}
