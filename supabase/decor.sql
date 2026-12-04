@@ -34,7 +34,8 @@ create or replace function public.decor_item(item text) returns table(slot text,
     ('lamp_cream','lamp',0,'Cream lampshade'),('lamp_pleat','lamp',0,'Pleated green lampshade'),('lamp_fringe','lamp',40,'Fringed rose lampshade'),
     ('lamp_brass','lamp',60,'Brass dome lamp'),('lamp_tiffany','lamp',90,'Stained-glass lampshade'),
     ('trim_oak','trim',0,'Dark oak trim'),('trim_white','trim',0,'Painted white trim'),('trim_sage','trim',30,'Sage green trim'),
-    ('trim_navy','trim',50,'Navy trim'),('trim_gilt','trim',90,'Gilded trim')
+    ('trim_navy','trim',50,'Navy trim'),('trim_gilt','trim',90,'Gilded trim'),
+    ('keep_cab','keep',0,'Her earrings, kept in the trophy cabinet'),('keep_wear','keep',0,'Her earrings, worn by Grandma')
   ) v(id, slot, price, label) where v.id = item
 $$;
 
