@@ -573,7 +573,7 @@ img.fimg{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-w
 .cotin2{position:relative;height:100%;width:max-content;min-width:100%}
 .cotpan .cotin{display:block;height:100%;width:auto;aspect-ratio:1640/900;min-width:100vw}
 .cotin2 .gmasay{left:auto;right:auto;top:auto;left:46.6%;bottom:52%;transform:translateX(-50%);border-radius:16px;max-width:min(230px,70vw);text-align:center;width:max-content}.gmasay{min-width:180px}.gmasay::after{content:'';position:absolute;left:calc(50% + 56px);bottom:-14px;width:24px;height:16px;background:#fffaf0;clip-path:polygon(0 0,70% 0,55% 100%);filter:drop-shadow(0 3px 3px #0003)}
-.cotdeco{position:absolute;right:max(12px,env(safe-area-inset-right));top:calc(env(safe-area-inset-top) + 12px);height:44px;border-radius:22px;display:flex;align-items:center;gap:6px;padding:0 14px 0 12px;border:0;background:#1c120ab3;color:#fff4e0;font:600 14px/1 system-ui,-apple-system,sans-serif;box-shadow:0 4px 14px #0006;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);cursor:pointer}.cotdeco span{font-size:18px}
+.cotdeco{position:absolute;right:max(12px,env(safe-area-inset-right));top:calc(env(safe-area-inset-top) + 12px);height:44px;border-radius:22px;display:flex;align-items:center;gap:6px;padding:0 14px 0 12px;border:0;background:#1c120ab3;color:#fff4e0;font:600 14px/1 system-ui,-apple-system,sans-serif;box-shadow:0 4px 14px #0006;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);cursor:pointer}.cotdeco svg{flex:none}
 .cotsheet.dcsheet{max-height:52dvh}.dcsheet .cshb{padding-bottom:max(12px,env(safe-area-inset-bottom))}.dcsheet .card{margin-bottom:10px}.sheetbg.dcbg{background:transparent;pointer-events:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 .dctabs{display:flex;gap:6px;overflow-x:auto;margin:0 -4px 12px;padding:2px 4px 4px;scrollbar-width:none}.dctabs::-webkit-scrollbar{display:none}
 .dctab{flex:none;border:1px solid var(--line);background:var(--card2);color:var(--mut);font:600 14px/1 system-ui,-apple-system,sans-serif;padding:10px 14px;border-radius:999px;min-height:40px}.dctab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -655,7 +655,7 @@ img.fimg{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-w
 .sesi .mbi-cap{z-index:2}.sesi .mbi-cap.top{top:calc(14px + env(safe-area-inset-top))!important}.sesi .mbi-cap.top::before{display:none}
 </style></head><body><div id="root"></div><div id="toast"></div><div id="tour"></div><div id="morph" class="morph" aria-hidden="true"></div><div id="achpop" aria-live="polite"></div><script>
 {
-const VERSION='8.12';
+const VERSION='8.13';
 /* Supabase project (the publishable key is safe in the browser; row-level security protects the data) */
 const SB_URL='https://wsouuzdkzkktafjhgnxw.supabase.co',SB_KEY='sb_publishable_Z_KKIpJHUTlK0h7zk3BkUA_EbHvZ88z';
 const root=document.getElementById('root');
@@ -2600,7 +2600,7 @@ function cottagePage(){loadClan();loadSocial();if(clan.id){loadNotes();loadTroph
  const hint=cotHint()?'<p class="cothint" aria-hidden="true">‹ Swipe to look around ›</p>':'';
  const key=body?cotSheet+(cotSheet==='clubinfo'&&clubInfo?':'+clubInfo.id:'')+(cotSheet==='club'?':'+gbTab+(gbTab==='all'?':'+clubSub+(clubSub==='ranks'?rankPer:''):''):''):'',up=!!body&&!cotOpenKey,swap=!!body&&!!cotOpenKey&&cotOpenKey!==key;cotOpenKey=key;cotLine=line;
  cotRoomHtml=`<div class="cotroom"><div class="cotpan"><div class="cotin2">${interiorSvg()}<div class="gmasay" aria-live="polite"><span></span></div></div></div>
- <a class="cotback" href="#fishing" aria-label="Back to The Bank">‹</a>${clan.id&&user&&decor.err!=='setup'&&!cotSheet?'<button class="cotdeco" data-dcopen aria-label="Decorate the cottage"><span aria-hidden="true">🎨</span>Decorate</button>':''}${hint}</div>`;
+ <a class="cotback" href="#fishing" aria-label="Back to The Bank">‹</a>${clan.id&&user&&decor.err!=='setup'&&!cotSheet?'<button class="cotdeco" data-dcopen aria-label="Decorate the cottage"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="15" height="6" rx="1.5"/><path d="M18 6h2.5v5.5H11V15"/><rect x="9" y="15" width="4" height="6.5" rx="1"/></svg>Decorate</button>':''}${hint}</div>`;
  cotOverHtml=`${body?`<div class="sheetbg${cotSheet==='decor'?' dcbg':''}" data-cotclose></div><div class="cotsheet${up?' cshin':''}${cotSheet==='decor'?' dcsheet':''}" data-key="${key}" role="dialog" aria-modal="true" aria-label="${title}"><div class="csh"><h2>${title}</h2><button class="cshx" data-cotclose aria-label="Close">×</button></div>${tabs}<div class="cshb${clan.id&&user&&cotSheet==='tank'?' dup':''}${swap?' swap':''}">${body}</div></div>`:''}${bot}`;
  return cotRoomHtml+'<div id="cotover">'+cotOverHtml+'</div>'}
 let cotRoomHtml='',cotOverHtml='',cotLine='',cotOpenKey='',cotRoomShown='',cotClosing=0;
