@@ -580,7 +580,7 @@ img.fimg{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-w
 .dcgrid{display:flex;gap:8px;overflow-x:auto;margin:0 -4px;padding:2px 4px 6px;scroll-snap-type:x proximity;scrollbar-width:none}.dcgrid::-webkit-scrollbar{display:none}.dcgrid .dcopt{flex:0 0 104px;scroll-snap-align:start}
 .dcopt{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 6px 10px;border-radius:14px;border:2px solid transparent;background:var(--card2);color:var(--ink);text-align:center;cursor:pointer}
 .dcopt svg{border-radius:8px;width:100%;height:auto;max-width:96px;box-shadow:inset 0 0 0 1px #0002}.dcopt b{font-size:13px;line-height:1.2}.dcopt small{font-size:12px;color:var(--mut)}.dcopt.on{border-color:var(--ink)}
-.dcact{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin-top:12px}.dcact .linkbtn{align-self:center}.dcbal{text-align:center;color:var(--mut);font-size:12px}.dcnote{margin:12px 2px 0;font-size:13px}
+.dcact{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin-top:12px}.dcact .linkbtn{align-self:center}.dcs{display:inline-flex;align-items:center;gap:3px;vertical-align:-3px}.dcs .scl{width:15px;height:15px}.btn .dcs .scl{width:18px;height:18px}.dcbal{text-align:center;color:var(--mut);font-size:12px}.dcnote{margin:12px 2px 0;font-size:13px}
 .dcwhob{display:block;margin:10px auto 0}.cotin2{transition:transform .4s cubic-bezier(.3,.7,.3,1)}body.dcup .cotin2{transform:translateY(calc(-1 * var(--dcshift,0px)))}
 .dcwho h3{margin:0 0 4px;font-size:16px}.dcmem{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.dcmem:first-of-type{border-top:0}
 .dcsw{flex:none;width:52px;height:30px;border-radius:15px;border:0;background:var(--line);position:relative;cursor:pointer}.dcsw::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .18s}.dcsw.on{background:#4f9a6a}.dcsw.on::after{left:25px}
@@ -655,7 +655,7 @@ img.fimg{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-w
 .sesi .mbi-cap{z-index:2}.sesi .mbi-cap.top{top:calc(14px + env(safe-area-inset-top))!important}.sesi .mbi-cap.top::before{display:none}
 </style></head><body><div id="root"></div><div id="toast"></div><div id="tour"></div><div id="morph" class="morph" aria-hidden="true"></div><div id="achpop" aria-live="polite"></div><script>
 {
-const VERSION='8.13';
+const VERSION='8.14';
 /* Supabase project (the publishable key is safe in the browser; row-level security protects the data) */
 const SB_URL='https://wsouuzdkzkktafjhgnxw.supabase.co',SB_KEY='sb_publishable_Z_KKIpJHUTlK0h7zk3BkUA_EbHvZ88z';
 const root=document.getElementById('root');
@@ -2386,9 +2386,9 @@ function decorHtml(){
  if(decor.err==='setup')return`<section class="card"><p class="sub">Decorating isn't switched on yet.</p></section>`;
  const head=isHead(),can=head||decor.can,cur=(decor.decor||{})[decorSlot]||DECOR[decorSlot][0].id,pv=decorPrev[decorSlot],sel=pv||cur,so=decorOpt(decorSlot,sel),headName=clan.c?(clan.c.owner===user.id?'you':rname(clan.c.owner)):'the head';
  const chips=`<div class="dctabs" role="tablist">${DECOR_SLOTS.map(([k,l])=>`<button class="dctab${k===decorSlot?' on':''}" role="tab" aria-selected="${k===decorSlot}" data-dcslot="${k}">${l}</button>`).join('')}</div>`;
- const grid=`<div class="dcgrid">${DECOR[decorSlot].map(o=>{const inUse=o.id===cur,own=decorOwned(o);return`<button class="dcopt${o.id===sel?' on':''}" data-dcpick="${o.id}" aria-pressed="${o.id===sel}">${decorSwatch(decorSlot,o)}<b>${esc(o.name)}</b><small>${inUse?'In use':o.price&&!own?`🐟 ${o.price}`:o.price?'Club owns it':'Free'}</small></button>`}).join('')}</div>`;
+ const grid=`<div class="dcgrid">${DECOR[decorSlot].map(o=>{const inUse=o.id===cur,own=decorOwned(o);return`<button class="dcopt${o.id===sel?' on':''}" data-dcpick="${o.id}" aria-pressed="${o.id===sel}">${decorSwatch(decorSlot,o)}<b>${esc(o.name)}</b><small>${inUse?'In use':o.price&&!own?`<span class="dcs">${SCALE_SVG}${o.price}</span>`:o.price?'Club owns it':'Free'}</small></button>`}).join('')}</div>`;
  let act='';if(pv&&pv!==cur){const own=decorOwned(so);
-  act=can?(own?`<button class="btn" data-dcuse="${so.id}"${decorBusy?' disabled':''}>Use ${esc(so.name.toLowerCase())}</button>`:`<button class="btn" data-dcbuy="${so.id}"${decorBusy||(wal.bal!=null&&wal.bal<so.price)?' disabled':''}>Buy for the club · 🐟 ${so.price}</button>${wal.bal!=null?`<small class="dcbal">You have 🐟 ${wal.bal}${wal.bal<so.price?'. Not enough yet':''}</small>`:''}`)
+  act=can?(own?`<button class="btn" data-dcuse="${so.id}"${decorBusy?' disabled':''}>Use ${esc(so.name.toLowerCase())}</button>`:`<button class="btn" data-dcbuy="${so.id}"${decorBusy||(wal.bal!=null&&wal.bal<so.price)?' disabled':''}>Buy for the club · <span class="dcs">${SCALE_SVG}${so.price}</span></button>${wal.bal!=null?`<small class="dcbal">You have <span class="dcs">${SCALE_SVG}${wal.bal}</span>${wal.bal<so.price?'. Not enough yet':''}</small>`:''}`)
    :`<p class="sub">Only ${headName==='you'?'you':esc(headName)} and the decorators they choose can change the cottage. You can still try things on.</p>`;
   act=`<div class="dcact">${act}<button class="linkbtn" data-dcundo>Put it back</button></div>`}
  else act=can?`<p class="sub dcnote">Tap one to try it on in the room. Paid ones are bought once, with your own scales, and then belong to the whole club.</p>`:`<p class="sub dcnote">Only ${headName==='you'?'you':esc(headName)} and the decorators they choose can change the cottage. Tap one to try it on.</p>`;
