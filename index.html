@@ -660,7 +660,7 @@ img.fimg{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-w
 .sesi .mbi-cap{z-index:2}.sesi .mbi-cap.top{top:calc(14px + env(safe-area-inset-top))!important}.sesi .mbi-cap.top::before{display:none}
 </style></head><body><div id="root"></div><div id="toast"></div><div id="tour"></div><div id="morph" class="morph" aria-hidden="true"></div><div id="achpop" aria-live="polite"></div><script>
 {
-const VERSION='8.17';
+const VERSION='8.18';
 /* Supabase project (the publishable key is safe in the browser; row-level security protects the data) */
 const SB_URL='https://wsouuzdkzkktafjhgnxw.supabase.co',SB_KEY='sb_publishable_Z_KKIpJHUTlK0h7zk3BkUA_EbHvZ88z';
 const root=document.getElementById('root');
@@ -2460,9 +2460,9 @@ function earringSvg(id,o){id=id||'er';
 
 const keepWorn=()=>dc('keep').id==='keep_wear';
 function keepCab(){if(keepWorn())return'';const x=1447,y=214;
- return`<g class="keepcab" aria-label="Her blue earrings, kept safe"><ellipse cx="${x}" cy="${y+91}" rx="24" ry="3" fill="#000" opacity=".25"/><rect x="${x-20}" y="${y+84}" width="40" height="7" rx="2" fill="#1f2a4a"/><rect x="${x-20}" y="${y+84}" width="40" height="2" rx="1" fill="#3a4a7a"/>
-  <path d="M${x} ${y+84} V${y+12}" stroke="#c9a24a" stroke-width="2"/><path d="M${x-26} ${y+12} H${x+26}" stroke="#c9a24a" stroke-width="2.2" stroke-linecap="round"/><circle cx="${x}" cy="${y+11}" r="2" fill="#e0b860"/>
-  ${earringSvg('kca',{x:x-27,y:y+9,w:25,h:55})}<g transform="translate(${2*(x+14.5)} 0) scale(-1 1)">${earringSvg('kcb',{x:x+2,y:y+9,w:25,h:55})}</g></g>`}
+ return`<g class="keepcab" aria-label="Her blue earrings, kept safe"><ellipse cx="${x}" cy="${y+91}" rx="18" ry="2.6" fill="#000" opacity=".25"/><rect x="${x-14}" y="${y+85}" width="28" height="6" rx="2" fill="#1f2a4a"/><rect x="${x-14}" y="${y+85}" width="28" height="1.8" rx="1" fill="#3a4a7a"/>
+  <path d="M${x} ${y+84} V${y+30}" stroke="#c9a24a" stroke-width="1.8"/><path d="M${x-19} ${y+30} H${x+19}" stroke="#c9a24a" stroke-width="2" stroke-linecap="round"/><circle cx="${x}" cy="${y+29}" r="1.8" fill="#e0b860"/>
+  ${earringSvg('kca',{x:x-19.5,y:y+27.5,w:17,h:37.4})}<g transform="translate(${2*(x+10.5)} 0) scale(-1 1)">${earringSvg('kcb',{x:x+2,y:y+27.5,w:17,h:37.4})}</g></g>`}
 function keepWear(side){if(!keepWorn())return'';const x=side<0?39.6:64.4,e=earringSvg(side<0?'kgl':'kgr',{x:x-4.6,y:28.2,w:7.6,h:16.7});return side<0?`<g transform="translate(${2*x} 0) scale(-1 1)">${e}</g>`:e}
 function interiorSvg(){const TR=trimC(),n=isNight(),S=skyAt(sceneHour()),tank=clan.fish.filter(f=>f.place==='tank'),LV=roomLvl(),EM=clan.c&&clan.c.emblem&&EM_SHAPES[clan.c.emblem.s]?clan.c.emblem:emDefault(clan.id);
  return`<svg class="cotin" ${n?'data-night="1"':''} viewBox="0 0 1640 900" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Inside Grandma's cottage: the aquarium on the sideboard, the fireplace, Grandma knitting in her armchair, and a writing desk under the window">
