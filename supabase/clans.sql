@@ -526,14 +526,14 @@ begin
   return fid;
 end $$;
 
--- growth: a fish gains an ounce for every 3 days it's fed. Every fish outgrows the tank at 4 lb
+-- growth: a fish gains an ounce every day it's fed. Every fish outgrows the tank at 4 lb
 -- (a giant species that starts heavier than that just needs to put on another pound).
 create or replace function public.fish_start(f public.clan_fish) returns numeric language sql stable set search_path = public as $$
   select coalesce(f.grams, round(coalesce(s.max_g, 225) * power(least(coalesce(f.cm, coalesce(s.max_cm, 20) / 2) / coalesce(s.max_cm, 20), 1), 3)))
   from (select 1) one left join public.small_sizes s on s.species = f.species
 $$;
 create or replace function public.fish_grams(f public.clan_fish) returns numeric language sql stable set search_path = public as $$
-  select public.fish_start(f) + floor(f.feeds / 3) * 28.35
+  select public.fish_start(f) + f.feeds * 28.35
 $$;
 create or replace function public.fish_target(f public.clan_fish) returns numeric language sql stable set search_path = public as $$
   select greatest(1814, public.fish_start(f) + 454)

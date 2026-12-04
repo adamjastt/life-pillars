@@ -526,6 +526,12 @@ img.fimg{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-w
 .fhero.sm .cot{display:none}
 .cot{cursor:pointer}
 .cotwrap{position:relative;margin:0 0 14px;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px #0008;background:#e9d6b8}
+.feedov{position:fixed;inset:0;z-index:60;background:rgba(6,14,18,.78);display:flex;align-items:center;justify-content:center;padding:14px}
+.feedbox{width:100%;max-width:620px;background:#10262c;border-radius:20px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5);color:#e8f2f0}
+.feedbox svg{display:block;width:100%;height:auto;touch-action:manipulation;cursor:pointer}
+.feedbar{display:flex;align-items:center;gap:10px;padding:12px 16px}
+.feedbar p{margin:0;flex:1;font-size:.92rem;line-height:1.35}
+.feedbar .btn{flex:none}
 .cotin{display:block;width:100%;height:auto}
 .gmasay{position:absolute;right:12px;top:12px;max-width:min(62%,260px);background:#fffaf0;color:#3b2a14;border-radius:14px 14px 4px 14px;padding:8px 12px;font:600 19px/1.15 Caveat,cursive;box-shadow:0 6px 14px #0004;pointer-events:none}
 .gmasay.pop{animation:gpop .4s cubic-bezier(.3,1.5,.5,1)}@keyframes gpop{from{transform:scale(.9);opacity:.4}}
@@ -637,7 +643,7 @@ img.fimg{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-w
 .sesi .mbi-cap{z-index:2}.sesi .mbi-cap.top{top:calc(14px + env(safe-area-inset-top))!important}.sesi .mbi-cap.top::before{display:none}
 </style></head><body><div id="root"></div><div id="toast"></div><div id="tour"></div><div id="morph" class="morph" aria-hidden="true"></div><div id="achpop" aria-live="polite"></div><script>
 {
-const VERSION='8.09';
+const VERSION='8.10';
 /* Supabase project (the publishable key is safe in the browser; row-level security protects the data) */
 const SB_URL='https://wsouuzdkzkktafjhgnxw.supabase.co',SB_KEY='sb_publishable_Z_KKIpJHUTlK0h7zk3BkUA_EbHvZ88z';
 const root=document.getElementById('root');
@@ -2005,7 +2011,7 @@ async function loadEarnLog(){if(!sb||!user||!walOn())return;const r=await sb.fro
 const SMALL_SIZES={"Barbel":[900,40],"Bleak":[20,11],"Bream (common)":[900,35],"Bream (silver)":[115,20],"Bullhead":[15,8],"Carp (common)":[1800,40],"Carp (mirror)":[1800,40],"Carp (leather)":[1800,40],"Carp (ghost)":[1800,40],"Carp (grass)":[2300,50],"Carp (crucian)":[225,18],"Catfish (wels)":[4500,80],"Chub":[450,30],"Dace":[85,17],"Eel":[340,45],"Gudgeon":[30,11],"Ide":[450,30],"Golden orfe":[450,30],"Minnow":[5,6],"Perch":[170,22],"Pike":[1360,55],"Roach":[115,18],"Rudd":[115,18],"Ruffe":[25,11],"Stone loach":[8,8],"Stickleback":[2,5],"Tench":[680,32],"Zander":[900,45],"Brown trout":[340,30],"Rainbow trout":[450,32],"Sea trout":[680,38],"Tiger trout":[450,32],"Atlantic salmon":[2300,55],"Grayling":[280,30],"Arctic char":[280,28],"Bass":[900,40],"Cod":[1360,45],"Pollack":[900,40],"Coalfish":[680,38],"Whiting":[340,30],"Pouting":[225,22],"Haddock":[680,38],"Ling":[2300,70],"Mackerel":[280,30],"Scad":[170,25],"Garfish":[340,55],"Herring":[170,24],"Ballan wrasse":[450,25],"Corkwing wrasse":[85,14],"Cuckoo wrasse":[170,22],"Conger eel":[4500,100],"Thornback ray":[1800,50],"Small-eyed ray":[1800,50],"Spotted ray":[900,40],"Undulate ray":[1800,50],"Lesser spotted dogfish":[450,45],"Bull huss":[2300,65],"Smoothhound":[2300,65],"Tope":[6800,100],"Plaice":[450,30],"Flounder":[340,28],"Dab":[170,22],"Sole":[340,28],"Turbot":[1360,40],"Brill":[900,35],"Black bream":[450,28],"Gilthead bream":[450,28],"Red mullet":[225,22],"Thick-lipped grey mullet":[900,40],"Thin-lipped grey mullet":[900,40],"Golden grey mullet":[450,32],"Red gurnard":[340,28],"Grey gurnard":[225,25],"Tub gurnard":[680,35],"Lesser weever":[30,12],"Shore rockling":[85,20],"Shanny":[15,9],"Long-spined sea scorpion":[30,12],"Dragonet":[30,15],"Asp":[900,45],"Nase":[340,30],"Vimba":[340,30],"Huchen":[4500,75],"Sterlet":[900,50],"Siberian sturgeon":[4500,80],"Iberian barbel":[680,38],"Comizo barbel":[2300,55],"Pumpkinseed":[85,13],"Largemouth bass":[680,32],"Black bullhead":[225,22],"Leerfish":[2300,60],"Greater amberjack":[4500,70],"Common dentex":[1360,40],"White seabream":[340,25],"Saddled seabream":[225,22],"European barracuda":[900,50],"Atlantic bonito":[1800,50],"Little tunny":[1800,50],"Bluefin tuna":[23000,120],"Bluefish":[1360,45],"Dusky grouper":[2300,50],"Meagre":[4500,75],"Corb":[900,38],"Mahseer":[2300,55],"Arapaima":[9000,120],"Peacock bass":[900,38],"Nile perch":[4500,70],"Tigerfish":[1360,45],"Snook":[1800,55],"Tarpon":[4500,90],"Bonefish":[1360,50],"Giant trevally":[4500,65],"Barramundi":[2300,55],"Mahi-mahi":[2300,70],"Sailfish":[13600,150],"Blue marlin":[45000,200],"Yellowfin tuna":[9000,90],"Red snapper":[1360,40],"Red drum":[2300,55],"Walleye":[680,38],"Muskellunge":[2300,70],"Smallmouth bass":[450,30],"Channel catfish":[900,45]};
 const smallMax=sp=>SMALL_SIZES[sp]||[225,20];
 function fishStart(f){if(f.grams)return+f.grams;const[mg,mc]=smallMax(f.species);return Math.round(mg*Math.pow(Math.min((f.cm||mc/2)/mc,1),3))}
-function fishNow(f,n){return fishStart(f)+Math.floor((n==null?f.feeds:n)/3)*28.35}
+function fishNow(f,n){return fishStart(f)+(n==null?f.feeds:n)*28.35}
 function fishTarget(f){return Math.max(1814,fishStart(f)+454)}
 function fishProg(f){const a=fishStart(f),t=fishTarget(f);return Math.max(0,Math.min(1,(fishNow(f)-a)/(t-a)))}
 function isSmall(c){const[mg,mc]=smallMax(c.species);if(c.g)return c.g<=mg;if(c.cm)return c.cm<=mc;return null}
@@ -2083,6 +2089,80 @@ function tankFishSvg(f,i,n){const src=fishSrc(f.species),w=fishLen(f,24,18,96),h
   <g><animateTransform attributeName="transform" type="translate" values="0 0;0 ${(-1-R()*1.5).toFixed(1)};0 0" dur="${(2+R()*2).toFixed(2)}s" repeatCount="indefinite"/>
   <g><animateTransform attributeName="transform" type="skewY" values="-2;2;-2" dur="${wob.toFixed(2)}s" repeatCount="indefinite"/>
   ${src?`<image href="${src}" x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid meet"/>`:`<ellipse rx="${w/2.4}" ry="${h/3}" fill="#c9a24a"/>`}</g></g></g></g>`}
+
+// interactive feeding: drop the right food into the tank and watch the fish take it its own way
+const FEED_FOOD=sp=>FISH_HUNTER.test(sp||'')?'bait':FISH_BOTTOM.test(sp||'')?'worm':'maggot';
+const FEED_NAME={bait:'a baitfish',worm:'a worm',maggot:'some maggots'};
+function feedPick(kind,R){const r=R();if(kind==='hunter')return r<.4?'smash':r<.8?'stalk':'follow';if(kind==='bottom')return r<.25?'smash':r<.75?'root':'stalk';return r<.45?'smash':r<.8?'nibble':'stalk'}
+const FEED_SAY={smash:'Smash! It hit it the second it landed.',stalk:'It crept up, sized it up… then struck.',follow:'It followed it down, turned away… and came back to smash it.',root:'It nosed around the gravel, had a good look, then sucked it up.',nibble:'A few cheeky nibbles first, then it took the lot.'};
+function feedFood(type,x,y,t){if(type==='bait'){const w=Math.sin(t*14)*.35;return`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(w*30).toFixed(0)}) scale(1.7)"><path d="M-7 0 C-4 -2.6 3 -2.6 5 0 C3 2.4 -4 2.4 -7 0Z" fill="#c8d4d8"/><path d="M-6 .3 C-3 1.8 3 1.8 4.8 .2" fill="#eef4f4"/><path d="M-3 -1 H4" stroke="#7a9aa4" stroke-width=".6"/><path d="M5 0 L9 -2.6 L8.2 0 L9 2.6Z" fill="#a8b8bc"/><circle cx="-5" cy="-.4" r=".8" fill="#111"/></g>`}
+ if(type==='worm'){const p=Array.from({length:9},(_,k)=>{const u=k/8;return`${(x-9+u*18).toFixed(1)} ${(y+Math.sin(t*6+u*5)*2.6).toFixed(1)}`}).join(' L');return`<path d="M${p}" stroke="#b5525a" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M${(x-1).toFixed(1)} ${(y+Math.sin(t*6+2.5)*2.6-1.6).toFixed(1)} v3.2" stroke="#d98088" stroke-width="2.4" stroke-linecap="round"/>`}
+ return[[-5,0],[0,-3],[4,1],[-1,3],[6,-2]].map(([dx,dy],k)=>`<ellipse cx="${(x+dx+Math.sin(t*5+k)*.8).toFixed(1)}" cy="${(y+dy).toFixed(1)}" rx="2.3" ry="1.2" fill="#f2ead2" stroke="#d8c8a0" stroke-width=".4" transform="rotate(${(Math.sin(t*4+k*2)*25).toFixed(0)} ${(x+dx).toFixed(1)} ${(y+dy).toFixed(1)})"/>`).join('')}
+function feedScene(fx){
+ const old=document.querySelector('.feedov');if(old)old.remove();
+ const kind=FISH_BOTTOM.test(fx.species)?'bottom':FISH_HUNTER.test(fx.species)?'hunter':'shoal',food=FEED_FOOD(fx.species),R=Math.random,src=fishSrc(fx.species);
+ const W=360,H=240,TOP=34,FLOOR=212,fw=Math.max(56,Math.min(140,fishLen(fx,24,18,96)*2.1)),fh=fw/2;
+ const ov=document.createElement('div');ov.className='feedov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Feed your '+fx.species);
+ const bg=`<defs><linearGradient id="fdw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a9aa8"/><stop offset="1" stop-color="#1c4e58"/></linearGradient><radialGradient id="fdl" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+  <rect width="${W}" height="${H}" fill="#0e2228"/><rect y="${TOP}" width="${W}" height="${H-TOP}" fill="url(#fdw)"/><rect y="${TOP}" width="${W}" height="${H-TOP}" fill="url(#fdl)"/>
+  ${[60,150,250,320].map((x,i)=>`<path d="M${x} ${TOP} L${x-30+i*6} ${FLOOR}" stroke="#fff" stroke-opacity=".05" stroke-width="${14+i*4}"/>`).join('')}
+  <path d="M0 ${FLOOR} Q60 ${FLOOR-8} 120 ${FLOOR-2} T240 ${FLOOR-4} T360 ${FLOOR-2} V${H} H0Z" fill="#c9b07a"/>${Array.from({length:26},(_,k)=>`<circle cx="${(k*14+5)%360}" cy="${FLOOR+4+(k*7)%18}" r="${1.4+(k%3)*.7}" fill="${['#b09a6a','#8f8a80','#d8c89a'][k%3]}"/>`).join('')}
+  ${[30,90,300,336].map((x,i)=>`<path d="M${x} ${FLOOR+2} q${i%2?8:-8} -26 0 -52 q${i%2?-8:8} -20 0 -38" stroke="${i%2?'#4f8f5a':'#3f7a4a'}" stroke-width="6" fill="none" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" values="-3 ${x} ${FLOOR};3 ${x} ${FLOOR};-3 ${x} ${FLOOR}" dur="${4+i}s" repeatCount="indefinite"/></path>`).join('')}
+  <path d="M0 ${TOP} H${W}" stroke="#bfe6ec" stroke-opacity=".6" stroke-width="1.4"/><text x="${W/2}" y="20" text-anchor="middle" font-size="11" fill="#9fc6cc" class="fdhint">Tap the water to drop ${FEED_NAME[food]} in</text>`;
+ ov.innerHTML=`<div class="feedbox"><svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${bg}<g class="fdbub"></g><g class="fdfood"></g><g class="fdfish"></g></svg><div class="feedbar"><p class="fdmsg">Your ${esc(fx.species.toLowerCase())} is hungry. Tap the water to drop ${FEED_NAME[food]} in.</p><button class="btn sm sec fdclose">Close</button></div></div>`;
+ document.body.appendChild(ov);
+ const svg=ov.querySelector('svg'),gF=ov.querySelector('.fdfish'),gD=ov.querySelector('.fdfood'),gB=ov.querySelector('.fdbub'),msg=ov.querySelector('.fdmsg'),hint=ov.querySelector('.fdhint');
+ const lo=kind==='bottom'?FLOOR-fh*.6-14:TOP+fh+10,hi=FLOOR-fh*.6;
+ let F={x:W*.7,y:(lo+hi)/2,dir:-1,vx:0,vy:0,tilt:0},tgt={x:W*.3,y:(lo+hi)/2},D=null,st='idle',beh='',tS=0,last=performance.now(),T=0,gone=false,phase=0,bubs=[],result=null,pause=0,nib=0,gulp=null,E0=0;
+ let SN=fw*.46,face=-1,bc=14;const body=fishInSvg(fx.species,-fw/2,-fh/2,fw,fh)||`<ellipse rx="${fw/2.4}" ry="${fh/3}" fill="#c9a24a"/>`,FH={bait:12,worm:9,maggot:7}[food];const YO=fh*.04;
+ if(src){const im=new Image();im.onload=()=>{const a=im.naturalWidth/im.naturalHeight;if(a>0)SN=(a>=2?fw:fh*a)*.47};im.src=src}
+ const cx=x=>Math.max(fw/2+6,Math.min(W-fw/2-6,x)),cy=y=>Math.max(TOP+fh/2+2,Math.min(FLOOR-fh*.32,y));
+ const mOff=(tl,dr)=>{const r=tl*Math.PI/180;return{x:dr*SN*Math.cos(r)-YO*Math.sin(r),y:dr*SN*Math.sin(r)+YO*Math.cos(r)}};
+ const mouth=()=>{const o=mOff(F.tilt,F.dir);return{x:F.x+o.x,y:F.y+o.y}};
+ const wander=()=>{tgt={x:cx(30+fw/2+R()*(W-60-fw)),y:lo+R()*(hi-lo)}};
+ // move the body towards (x,y). When `hold` is a direction, the fish keeps facing that way (backing up a touch rather than flipping round)
+ const go=(x,y,sp,dt,hold,keepTilt)=>{x=cx(x);y=cy(y);const dx=x-F.x,dy=y-F.y,d=Math.hypot(dx,dy);
+  if(hold&&dx*hold<0&&Math.abs(dx)>fw*.6)hold=0;if(hold)F.dir=hold;else if(Math.abs(dx)>2)F.dir=dx>0?1:-1;
+  const v=d<.4?0:Math.min(sp,d*8),k=Math.min(1,dt*9);F.vx+=((d?dx/d*v:0)-F.vx)*k;F.vy+=((d?dy/d*v:0)-F.vy)*k;
+  if(hold&&F.vx*hold<0)F.vx=Math.max(-bc,Math.min(bc,F.vx));F.x=cx(F.x+F.vx*dt);F.y=cy(F.y+F.vy*dt);
+  const spd=Math.hypot(F.vx,F.vy),back=hold&&F.vx*hold<0,want=back?0:Math.max(-25,Math.min(25,Math.atan2(F.vy,Math.abs(F.vx)+.01)*57*F.dir))*Math.min(1,spd/25);if(!keepTilt)F.tilt+=(want-F.tilt)*Math.min(1,dt*4);return Math.hypot(x-F.x,y-F.y)};
+ // approach the food from the `face` side so the mouth ends `gap` short of it
+ const pickFace=()=>{let f=D.x>=F.x?1:-1;if(cx(D.x-f*(SN+30))!==D.x-f*(SN+30))f=-f;return f};
+ const standX=(tx,near)=>face>0?(F.x<tx?tx:Math.max(Math.min(F.x,near),tx)):(F.x>tx?tx:Math.min(Math.max(F.x,near),tx));
+ const reface=()=>{if((D.x-F.x)*face<-fw*.12)face=-face};
+ const reach=(gap,sp,dt,tl)=>{bc=gap?14:50;if(tl==null&&!gap)tl=Math.max(-45,Math.min(45,Math.atan2(D.y-F.y,Math.max(SN*.5,Math.abs(D.x-F.x)))*57.3))*face;if(tl==null&&D.land)tl=face*24;const o=mOff(tl==null?F.tilt:tl,face),r=go(standX(D.x-o.x-face*gap,D.x-o.x-face*Math.min(gap,4)),D.y-o.y,sp,dt,(D.x-F.x)*face>0||Math.hypot(D.x-F.x,D.y-F.y)<fw*1.6?face:0,tl!=null);if(tl!=null)F.tilt+=(tl-F.tilt)*Math.min(1,dt*(gap?5:9));return r};
+ const mouthOn=()=>{const m=mouth();return Math.hypot(m.x-D.x,m.y-D.y)<5};
+ const puff=(x,y,n)=>{for(let k=0;k<n;k++)bubs.push({x:x+(R()-.5)*10,y:y+(R()-.5)*6,r:1+R()*2.2,v:20+R()*30,a:1})};
+ const finish=()=>{st='done';tS=0;const txt=FEED_SAY[beh];msg.textContent=txt;const show=()=>{if(result==null||result<0)return;msg.textContent=txt+' '+(fishNow(fx,result)>=fishTarget(fx)?`Your ${fx.species.toLowerCase()} has outgrown the tank! Off to the garden pond at ${fW(fishNow(fx,result))}.`:`Gained an ounce. Now ${fW(fishNow(fx,result))}.`)};show();if(result==null){const iv=setInterval(()=>{if(result!=null||gone){clearInterval(iv);show()}},200)}wander()};
+ svg.addEventListener('click',e=>{if(D||st!=='idle')return;const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse());const x=Math.max(24,Math.min(W-24,q.x));
+  D={x,y:TOP-6,vy:0,land:false};st='sink';beh=feedPick(kind,R);tS=0;phase=0;face=pickFace();pause=.8+R()*4.2;nib=2+Math.floor(R()*3);hint.textContent='';msg.textContent=`In it goes…`;puff(x,TOP+4,6);
+  clanRpc('fish_feed',{f:fx.id}).then(n=>{result=n==null?-1:n;if(n==null){msg.textContent='Someone already fed this fish today.';st='done'}})});
+ const close=()=>{gone=true;ov.remove()};ov.querySelector('.fdclose').onclick=close;ov.addEventListener('click',e=>{if(e.target===ov)close()});
+ wander();
+ const frame=now=>{if(gone)return;const dt=Math.min(.05,(now-last)/1000);last=now;T+=dt;tS+=dt;
+  // food
+  if(D&&!D.eaten){if(!D.land){D.vy=Math.min(D.vy+60*dt,food==='bait'?26:food==='worm'?34:30);D.y+=D.vy*dt;if(food==='bait')D.x=Math.max(14,Math.min(W-14,D.x+Math.sin(T*3)*12*dt));if(D.y>=FLOOR-4){D.y=FLOOR-4;D.land=true;puff(D.x,FLOOR-2,3)}}else if(food==='bait')D.x=Math.max(14,Math.min(W-14,D.x+Math.sin(T*5)*4*dt))}
+  // fish
+  if(st==='done'&&tS<1.4){F.vx*=1-Math.min(1,dt*3);F.vy*=1-Math.min(1,dt*3);F.x=cx(F.x+F.vx*dt);F.y=cy(F.y+F.vy*dt+Math.sin(T*2)*2*dt);F.tilt*=.95}
+  else if(st==='idle'||st==='done'){if(go(tgt.x,tgt.y,st==='done'?22:16,dt)<3)wander();F.tilt*=.95}
+  else if(st==='sink'){
+   if(phase<2||beh==='smash')reface();
+   const strike=sp=>{if(!E0)E0=T;reach(0,sp,dt);const m=mouth(),d=Math.hypot(m.x-D.x,m.y-D.y);if(d<5||(T-E0>2.5&&d<14))eat()};
+   if(phase<2&&beh!=='smash')E0=0;if(beh==='smash'){if(tS>.25&&D.y>TOP+Math.min(fh*.35,18))strike(190);else go(F.x,F.y,0,dt,face)}
+   else if(beh==='stalk'){if(phase===0){if(reach(22+FH,55,dt)<4||(tS>4&&Math.hypot(D.x-F.x,D.y-F.y)<fw*1.8)){phase=1;tS=0;msg.textContent='It\'s sizing it up…'}}else if(phase===1){reach(22+FH,45,dt);if(tS>pause){phase=2;face=pickFace()}}else strike(230)}
+   else if(beh==='follow'){if(phase===0){reach(14+FH,70,dt);if(tS>1.6){phase=1;tS=0;msg.textContent='It\'s turned away…';tgt={x:cx(D.x-face*(SN+70+R()*60)),y:lo+R()*(hi-lo)}}}else if(phase===1){go(tgt.x,tgt.y,70,dt);if(tS>pause*.7+.8){phase=2;tS=0;face=pickFace()}}else strike(240)}
+   else if(beh==='root'){const tl=face*22;if(!D.land){go(standX(D.x-face*(SN+30),D.x-face*(SN+4)),Math.min(hi,D.y+10),30,dt,(D.x-F.x)*face>0||Math.abs(D.x-F.x)<fw*1.6?face:0)}else if(phase===0){if(reach(2,40,dt,tl)<4||tS>5){phase=1;tS=0;msg.textContent='It\'s having a good look…'}}else{F.tilt+=(tl-F.tilt)*Math.min(1,dt*3);reach(2,30,dt);if(R()<dt*2)puff(D.x,FLOOR-3,1);if(tS>pause){const m=mouth();D.x+=(m.x-D.x)*Math.min(1,dt*8);D.y+=(m.y-D.y)*Math.min(1,dt*8);if(tS>pause+.35||mouthOn())eat()}}}
+   else if(beh==='nibble'){if(phase===0){if(reach(3+FH*.5,70,dt)<4||tS>5){phase=1;tS=0;msg.textContent='Nibble… nibble…'}}else if(phase===1){const bit=tS%.55<.14;reach(bit?0:9+FH*.5,bit?120:40,dt);if(bit&&R()<dt*20){D.x+=(R()-.5)*1.4;const m=mouth();puff(m.x,m.y,1)}if(tS>nib*.55){phase=2}}else strike(200)}
+  }
+  // render
+  gD.innerHTML=D&&!D.eaten?feedFood(food,D.x,D.y,T):'';
+  bubs.forEach(b=>{b.y-=b.v*dt;b.a-=dt*.6});bubs=bubs.filter(b=>b.a>0&&b.y>TOP);if(gulp)gulp.t+=dt;gB.innerHTML=(gulp&&gulp.t<.6?`<circle cx="${gulp.x.toFixed(1)}" cy="${gulp.y.toFixed(1)}" r="${(4+gulp.t*40).toFixed(1)}" fill="none" stroke="#fff" stroke-width="${(2*(1-gulp.t/.6)).toFixed(2)}" opacity="${(1-gulp.t/.6).toFixed(2)}"/>`:'')+bubs.map(b=>`<circle cx="${b.x.toFixed(1)}" cy="${b.y.toFixed(1)}" r="${b.r.toFixed(1)}" fill="none" stroke="#dff4f8" stroke-width=".7" opacity="${b.a.toFixed(2)}"/>`).join('');
+  const wob=Math.sin(T*(st==='sink'?9:5))*2;
+  gF.innerHTML=`<g transform="translate(${F.x.toFixed(1)} ${F.y.toFixed(1)}) rotate(${F.tilt.toFixed(1)}) scale(${F.dir>0?-1:1} 1) skewY(${wob.toFixed(1)})">${body}</g>`;
+  requestAnimationFrame(frame)};
+ function eat(){if(!D||D.eaten)return;D.eaten=true;const m=mouth();F.dir=face;gulp={x:m.x,y:m.y,t:0};if(navigator.vibrate)try{navigator.vibrate(beh==='smash'?40:20)}catch(e){};puff(m.x,m.y,10);F.vx=-F.dir*30;finish()}
+ requestAnimationFrame(frame);
+}
 let troph=null,trophAt=0;
 async function loadTrophies(force){if(!sb||!user||!clan.id)return;if(!force&&troph&&Date.now()-trophAt<60000)return;trophAt=Date.now();try{const r=await sb.rpc('clan_trophies',{});if(!r.error){const was=JSON.stringify(troph);troph=r.data||null;if(was!==JSON.stringify(troph)&&view()==='cottage')rr()}}catch(e){}}
 function trophSig(){return troph?`${(troph.wins||[]).length}|${(troph.records||[]).map(r=>r.species.toLowerCase()+r.g).join(',')}|${(troph.pond||[]).length}|${mileList().filter(m=>m.done).length}`:''}
@@ -2369,12 +2449,12 @@ function cottagePage(){loadClan();loadSocial();if(clan.id){loadNotes();loadTroph
  else{const me=user.id,host=clan.c.owner===me,mem=clan.mem.filter(r=>r.status==='joined'),pend=clan.mem.filter(r=>r.status==='invited'),reqs=clan.mem.filter(r=>r.status==='requested'),tank=clan.fish.filter(f=>f.place==='tank'),pond=clan.fish.filter(f=>f.place==='pond').sort((a,b)=>(b.promoted_at||'').localeCompare(a.promoted_at||'')),mine=tank.find(f=>f.user_id===me);
  const today=new Date().toISOString().slice(0,10),fr=friendIds().filter(id=>!clan.mem.some(r=>r.user_id===id));
  const elig=catches().filter(c=>isSmall(c)===true&&!clan.fish.some(f=>f.user_id===me&&f.catch_id===c.id));
- const fishRow=f=>{const fed=f.last_fed===today,own=f.user_id===me,next=3-(f.feeds%3),p=fishProg(f);return`<div class="tfish"><span class="tfa">${fishSVG(f.species)}</span><span class="tfn"><b>${esc(f.species)} · ${fW(fishNow(f))}</b><small>${own?'Yours':'From '+pname(f.user_id)} · pond at ${fW(fishTarget(f)).replace(/ 0 oz$/,'')}</small>
-  <span class="growb" role="progressbar" aria-label="Growth towards the pond" aria-valuenow="${Math.round(p*100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${Math.max(3,p*100).toFixed(1)}%"></i></span><small>${next===3&&f.feeds?'Just gained an ounce! ':''}Next ounce in ${next} feed${next>1?'s':''}</small></span>
+ const fishRow=f=>{const fed=f.last_fed===today,own=f.user_id===me,next=Math.max(1,Math.ceil((fishTarget(f)-fishNow(f))/28.35)),p=fishProg(f);return`<div class="tfish"><span class="tfa">${fishSVG(f.species)}</span><span class="tfn"><b>${esc(f.species)} · ${fW(fishNow(f))}</b><small>${own?'Yours':'From '+pname(f.user_id)} · pond at ${fW(fishTarget(f)).replace(/ 0 oz$/,'')}</small>
+  <span class="growb" role="progressbar" aria-label="Growth towards the pond" aria-valuenow="${Math.round(p*100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${Math.max(3,p*100).toFixed(1)}%"></i></span><small>${next} feed${next>1?'s':''} to the pond</small></span>
   <span class="tfb">${fed?'<small class="fedok">Fed today</small>':`<button class="btn sm sec" data-ffeed="${f.id}">Feed</button>`}</span></div>`};
  
   if(cotSheet==='tank'){title='The aquarium';body=` <section class="card"><div class="ch"><h2>The aquarium</h2><span class="sub">${tank.length} of ${mem.length}</span></div>
-  <p class="sub" style="margin:4px 0 10px">One little fish each. Anyone in the club can feed each fish once a day. Every 3 feeds it gains an ounce, and once it reaches 4 lb it outgrows the tank and moves to the garden pond.</p>
+  <p class="sub" style="margin:4px 0 10px">One little fish each. Anyone in the club can feed each fish once a day. Every feed it gains an ounce, and once it reaches 4 lb it outgrows the tank and moves to the garden pond.</p>
   ${tank.length?`<div class="tlist">${tank.map(fishRow).join('')}</div>`:''}
   ${mine?(true?`<button class="linkbtn" data-frelease="${mine.id}" style="margin-top:8px">${clanArm==='rel'?'Tap again to take yours out':'Take your fish out'}</button>`:''):`<div class="donate">${donatePick?`<p class="sub" style="margin:10px 0 6px">Pick one of your small catches:</p>${elig.length?`<div class="tlist">${elig.slice(0,30).map(c=>`<button class="tpick" data-fdonate="${c.id}"><span class="tfa">${fishSVG(c.species)}</span><span class="tfn"><b>${esc(c.species)}</b><small>${[c.g?fW(c.g):'',c.cm?c.cm+' cm':'',c.date?label(c.date):''].filter(Boolean).join(' · ')}</small></span></button>`).join('')}</div>`:`<p class="empty">None of your catches are small enough yet. Little ones only: a perch under ${fW(smallMax('Perch')[0])}, a roach under ${fW(smallMax('Roach')[0])}, that sort of thing. Your next tiddler could go straight in.</p>`}<button class="linkbtn" data-fpickclose>Cancel</button>`:`<button class="btn" data-fpick>Put a fish in the tank</button>`}</div>`}</section>
  <section class="card"><div class="ch"><h2>The garden pond</h2><span class="sub">${pond.length} fish</span></div><button class="pondbtn" data-pondopen aria-label="Look under the water">${pondSvg(pond)}</button>
@@ -2619,8 +2699,7 @@ function clanClick(t,ds){
  if(ds.fpick!=null){donatePick=true;rr();return true}
  if(ds.fpickclose!=null){donatePick=false;rr();return true}
  if(ds.fdonate){const id=ds.fdonate;t.disabled=true;(async()=>{try{await syncNow()}catch(e){}const r=await clanRpc('fish_donate',{cid:id},'Plop! Into the tank it goes.');if(r)donatePick=false;rr()})();return true}
- if(ds.ffeed){const id=ds.ffeed;t.disabled=true;const sv=document.querySelector('.cotin .pellets');if(sv)sv.innerHTML=[0,1,2,3,4,5].map(i=>`<circle cx="${90+i*24}" cy="88" r="2" fill="#c9893a"><animate attributeName="cy" values="88;170" dur="${1.6+i*.15}s" fill="freeze"/></circle>`).join('');
-  const fx=clan.fish.find(x=>x.id===id);clanRpc('fish_feed',{f:id}).then(n=>{if(n==null)return;if(!fx){toast('Fed!');return}if(fishNow(fx,n)>=fishTarget(fx))toast(`${fx.species} has outgrown the tank! Off to the garden pond at ${fW(fishNow(fx,n))}.`);else if(n%3===0)toast(`Munch! Your ${fx.species.toLowerCase()} gained an ounce. Now ${fW(fishNow(fx,n))}.`);else toast(`Fed! ${3-(n%3)} more to the next ounce.`)});return true}
+ if(ds.ffeed){const fx=clan.fish.find(x=>x.id===ds.ffeed);if(fx)feedScene(fx);return true}
  if(ds.fpromote){clanRpc('fish_promote',{f:ds.fpromote},'Off to the garden pond! Your spot in the tank is free.');return true}
  if(ds.frelease){if(clanArm!=='rel'){clanArm='rel';rr();return true}clanArm=null;clanRpc('fish_release',{f:ds.frelease},'Back in your keepnet. Your spot is free.');return true}
  if(ds.gma!=null){gmaLine++;const s=document.querySelector('.gmasay span');if(s){s.parentNode.classList.remove('pop');void s.offsetWidth;s.textContent=GMA_LINES[gmaLine%GMA_LINES.length];s.parentNode.classList.add('pop')}return true}
