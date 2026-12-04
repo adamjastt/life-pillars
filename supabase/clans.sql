@@ -33,6 +33,7 @@ create table if not exists public.clan_fish(
   promoted_at timestamptz,
   created_at timestamptz not null default now()
 );
+alter table public.clan_fish add column if not exists extra_oz integer not null default 0; -- feeding frenzy bonus ounces (see frenzy.sql)
 create unique index if not exists clan_one_tank_fish on public.clan_fish(clan_id, user_id) where place = 'tank';
 create unique index if not exists clan_fish_once on public.clan_fish(user_id, catch_id);
 create table if not exists public.small_sizes(species text primary key, max_g numeric not null, max_cm numeric not null);
@@ -526,14 +527,14 @@ begin
   return fid;
 end $$;
 
--- growth: a fish gains an ounce every day it's fed. Every fish outgrows the tank at 4 lb
+-- growth: a fish gains an ounce every day it's fed (1 to 5 oz in December, see frenzy.sql). Every fish outgrows the tank at 4 lb
 -- (a giant species that starts heavier than that just needs to put on another pound).
 create or replace function public.fish_start(f public.clan_fish) returns numeric language sql stable set search_path = public as $$
   select coalesce(f.grams, round(coalesce(s.max_g, 225) * power(least(coalesce(f.cm, coalesce(s.max_cm, 20) / 2) / coalesce(s.max_cm, 20), 1), 3)))
   from (select 1) one left join public.small_sizes s on s.species = f.species
 $$;
 create or replace function public.fish_grams(f public.clan_fish) returns numeric language sql stable set search_path = public as $$
-  select public.fish_start(f) + f.feeds * 28.35
+  select public.fish_start(f) + (f.feeds + coalesce(f.extra_oz, 0)) * 28.35
 $$;
 create or replace function public.fish_target(f public.clan_fish) returns numeric language sql stable set search_path = public as $$
   select greatest(1814, public.fish_start(f) + 454)
